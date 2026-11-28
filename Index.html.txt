@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mohamed Hashesh | IT Support / Network Engineer</title>
+  <meta name="description" content="Mohamed Hashesh, IT Support and Network Engineer in Cairo, Egypt.">
+  <style>
+/* Colors: change them here and the whole site follows */
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f3f6fa;
+  --ink: #12202f;
+  --muted: #5a6b7d;
+  --navy: #0e2238;
+  --accent: #0b7a75;
+  --accent-light: #5fd1c8;
+  --line: #dde4ec;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.65;
+  font-size: 16px;
+}
+
+a { color: var(--accent); }
+h1, h2, h3 { line-height: 1.2; margin: 0; }
+p { margin: 0 0 12px; }
+
+.container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+.logo {
+  color: #fff; font-weight: 800; font-size: 20px; letter-spacing: 1px; text-decoration: none;
+}
+.menu-toggle {
+  display: flex; flex-direction: column; justify-content: center; gap: 5px;
+  width: 44px; height: 44px; padding: 10px; background: none; border: 0; cursor: pointer;
+}
+.menu-toggle span { display: block; height: 2px; background: #fff; border-radius: 2px; }
+
+.nav {
+  display: none;
+  position: absolute; top: 56px; left: 0; right: 0;
+  background: var(--navy);
+  padding: 8px 20px 16px;
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+.nav.open { display: block; }
+.nav a { display: block; padding: 12px 0; color: #e6eef6; text-decoration: none; font-weight: 500; }
+.nav a:hover { color: var(--accent-light); }
+
+/* Hero */
+.hero { background: linear-gradient(160deg, var(--navy), #17415f); color: #fff; padding: 56px 0 64px; }
+.eyebrow { color: var(--accent-light); font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; font-size: 13px; }
+.hero h1 { font-size: 34px; margin-bottom: 8px; }
+.title { font-size: 20px; font-weight: 600; color: #cfe3f2; margin-bottom: 16px; }
+.lead { max-width: 560px; color: #dbe8f3; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+.btn {
+  display: inline-block; padding: 12px 22px; border-radius: 999px;
+  font-weight: 600; text-decoration: none; border: 2px solid transparent;
+}
+.btn-primary { background: var(--accent-light); color: var(--navy); }
+.btn-ghost { border-color: rgba(255,255,255,.5); color: #fff; }
+
+/* Sections */
+.section { padding: 48px 0; }
+.section.alt { background: var(--bg-alt); }
+.section h2 { font-size: 26px; margin-bottom: 20px; }
+.section h2::after {
+  content: ""; display: block; width: 44px; height: 4px; margin-top: 10px;
+  background: var(--accent); border-radius: 2px;
+}
+.note { color: var(--muted); font-style: italic; }
+
+.facts { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 8px; }
+.facts strong { display: block; color: var(--muted); font-weight: 600; }
+
+/* Cards */
+.card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px; margin-bottom: 16px;
+}
+.card-head { display: flex; flex-direction: column; gap: 4px; }
+.card h3 { font-size: 18px; }
+.date { color: var(--accent); font-weight: 600; font-size: 14px; }
+.company { color: var(--muted); font-weight: 500; margin: 6px 0 12px; }
+.card ul { margin: 0; padding-left: 20px; }
+.card li { margin-bottom: 6px; }
+
+/* Skills */
+.grid { display: grid; gap: 16px; }
+.skill { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.skill h3 { font-size: 16px; color: var(--accent); margin-bottom: 8px; }
+.skill p { margin: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags span {
+  background: var(--bg-alt); border: 1px solid var(--line); border-radius: 999px;
+  padding: 4px 12px; font-size: 14px; font-weight: 500;
+}
+
+.plain { padding-left: 20px; margin: 0; }
+.plain li { margin-bottom: 8px; }
+
+/* Contact */
+.contact { background: var(--navy); color: #e6eef6; }
+.contact h2 { color: #fff; }
+.contact h2::after { background: var(--accent-light); }
+.contact a { color: var(--accent-light); }
+.contact-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 14px; }
+.contact-list li { display: flex; flex-direction: column; }
+.contact-list span { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #9db4c8; }
+.contact-list a { font-size: 17px; word-break: break-word; }
+
+.site-footer { background: #0a1827; color: #8da3b7; padding: 20px 0; font-size: 14px; text-align: center; }
+
+/* Tablet and desktop */
+@media (min-width: 768px) {
+  .menu-toggle { display: none; }
+  .nav {
+    display: flex; position: static; background: none; border: 0; padding: 0; gap: 22px; align-items: center;
+  }
+  .nav a { padding: 6px 0; font-size: 15px; }
+  .nav .nav-cta { background: var(--accent-light); color: var(--navy); padding: 8px 16px; border-radius: 999px; font-weight: 600; }
+  .nav .nav-cta:hover { color: var(--navy); }
+
+  .hero { padding: 96px 0 104px; }
+  .hero h1 { font-size: 52px; }
+  .title { font-size: 24px; }
+  .lead { font-size: 18px; }
+
+  .section { padding: 72px 0; }
+  .card { padding: 28px; }
+  .card-head { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .date { white-space: nowrap; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-list li { flex-direction: row; gap: 16px; align-items: baseline; }
+  .contact-list span { min-width: 90px; }
+}
+
+@media (min-width: 1000px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo">MH</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#training">Training</a>
+        <a href="#education">Education</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Cairo, Egypt</p>
+        <h1>Mohamed Awad Hashesh</h1>
+        <p class="title">IT Support / Network Engineer</p>
+        <p class="lead">Hands-on technical support, Windows Server administration and enterprise firewall configuration, currently supporting production environments.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Get in touch</a>
+          <a class="btn btn-ghost" href="#experience">See my experience</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <h2>About</h2>
+        <p>Motivated and detail-oriented IT support and network engineer with hands-on experience in technical support, Windows Server administration, and enterprise firewall configuration. Strong foundation in networking protocols, troubleshooting, and IT infrastructure, currently supporting production environments.</p>
+        <p>Completed CCNA training (self-study).</p>
+        <ul class="facts">
+          <li><strong>Based in</strong> Cairo, Egypt</li>
+          <li><strong>Languages</strong> Arabic (Native), English (Very Good)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section alt" id="experience">
+      <div class="container">
+        <h2>Experience</h2>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>IT Support Engineer</h3>
+            <span class="date">May 2026 - Present</span>
+          </div>
+          <p class="company">Smoothie Paradise, Cairo</p>
+          <ul>
+            <li>Resolve network issues and ensure the network infrastructure is up and running.</li>
+            <li>Install, configure, and maintain systems and applications.</li>
+            <li>Troubleshoot hardware and software issues, providing immediate support through remote desktop connections.</li>
+            <li>Administer Windows Servers (Domain Controller, Group Policy, DNS) and coordinate the distribution and application of operating system updates.</li>
+            <li>Configure and manage FortiGate firewalls, implementing granular security policies, NAT rules, and traffic inspection profiles to secure the network infrastructure.</li>
+            <li>Troubleshoot CCTV camera connectivity, image quality, and recording issues.</li>
+            <li>Diagnose and resolve printer connectivity, configuration, and performance problems.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>IT Help Desk Support</h3>
+            <span class="date">January 2026 - Present</span>
+          </div>
+          <p class="company">Transit Company (Egyptian National Railways), Cairo</p>
+          <ul>
+            <li>Provide first-line technical support for hardware, software, and network issues.</li>
+            <li>Log user incidents in the ticketing system and ensure timely resolution.</li>
+            <li>Escalate complex issues to Tier 2 support and collaborate with IT teams.</li>
+            <li>Assist users remotely and ensure customer satisfaction.</li>
+            <li>Maintain documentation of troubleshooting steps and technical procedures.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <h2>Technical skills</h2>
+        <div class="grid">
+          <div class="skill">
+            <h3>Networking</h3>
+            <p>Cisco routing and switching; VLANs, NAT, routing, and switching configuration and troubleshooting; DNS, DHCP, VPN, and TCP/IP.</p>
+          </div>
+          <div class="skill">
+            <h3>Protocols</h3>
+            <div class="tags"><span>OSPF</span><span>BGP</span><span>EIGRP</span><span>MPLS</span><span>STP</span><span>RSTP</span><span>VRF</span></div>
+          </div>
+          <div class="skill">
+            <h3>Windows Server</h3>
+            <p>Installation, configuration, and management of Windows Server 2016/2019; Active Directory Domain Services (AD DS); Group Policy Objects (GPOs).</p>
+          </div>
+          <div class="skill">
+            <h3>Firewalls</h3>
+            <p>FortiGate (security policies, NAT, traffic inspection); Sophos Firewall.</p>
+          </div>
+          <div class="skill">
+            <h3>Virtualization &amp; Backup</h3>
+            <p>VMware ESXi and vCenter; Veeam Backup &amp; Replication.</p>
+          </div>
+          <div class="skill">
+            <h3>Soft skills</h3>
+            <div class="tags"><span>Problem Solving</span><span>Teamwork</span><span>Time Management</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="training">
+      <div class="container">
+        <h2>Training &amp; courses</h2>
+        <p class="note">CCNA, MCSA and FortiGate: self-study.</p>
+        <ul class="plain">
+          <li>Cisco Certified Network Associate Routing and Switching (CCNA R&amp;S) - training course</li>
+          <li>Microsoft Certified Solutions Associate (MCSA) - training course</li>
+          <li>FortiGate firewall</li>
+          <li>VMware ESXi and vCenter</li>
+          <li>Veeam Backup &amp; Replication</li>
+          <li>Sophos Firewall</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="container">
+        <h2>Education</h2>
+        <article class="card">
+          <div class="card-head">
+            <h3>Bachelor's Degree, Computer Science and Artificial Intelligence</h3>
+            <span class="date">2019 - 2024</span>
+          </div>
+          <p class="company">Damietta University</p>
+          <p>Section: Information Technology (IT)</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container">
+        <h2>Contact</h2>
+        <p>Open to IT Support, Help Desk, NOC and Network Engineer roles. Get in touch.</p>
+        <ul class="contact-list">
+          <li><span>Email</span><a href="mailto:mohamedhashesh365@gmail.com">mohamedhashesh365@gmail.com</a></li>
+          <li><span>Phone</span><a href="tel:+201066805306">01066805306</a></li>
+          <li><span>Phone</span><a href="tel:+201044009213">01044009213</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/mohamed-hashesh-66736b234" target="_blank" rel="noopener">linkedin.com/in/mohamed-hashesh-66736b234</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Mohamed Hashesh &middot; Cairo, Egypt</div>
+  </footer>
+
+  <script>
+// Mobile menu: open and close the navigation on small screens
+var toggle = document.getElementById('menuToggle');
+var nav = document.getElementById('nav');
+
+toggle.addEventListener('click', function () {
+  var open = nav.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', open);
+});
+
+// Close the menu after tapping a link
+nav.addEventListener('click', function (e) {
+  if (e.target.tagName === 'A') {
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+});
+
+// Smooth scrolling is handled in style.css (scroll-behavior: smooth)
+
+</script>
+</body>
+</html>
